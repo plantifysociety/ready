@@ -445,6 +445,10 @@ button.al.on{background:light-dark(#f9d6ce,#4a2433);box-shadow:inset 0 0 0 2px #
 /* Back-to-Plantify link under the hero logo; footer disclaimer */
 .hero-logo{text-decoration:none}
 .hero-back{display:block;margin-top:6px;font-size:13px;font-weight:700;color:#fff;opacity:.85;letter-spacing:.02em}
+.hero-logo:has(+ .hero-shore){margin-bottom:0}
+.hero-shore{margin:4px 0 clamp(20px,5vw,60px);font-size:13px;font-weight:700;letter-spacing:.02em}
+.hero-shore a{color:#fff;opacity:.85;text-decoration:none}
+.hero-shore a:hover,.hero-shore a:focus-visible{opacity:1;text-decoration:underline}
 .hero-logo:hover .hero-back,.hero-logo:focus-visible .hero-back{opacity:1;text-decoration:underline}
 footer .disclaimer{color:#c9c9c9;line-height:1.55}
 footer .disclaimer strong{color:#fff}
