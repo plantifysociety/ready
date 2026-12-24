@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5fa8"/><stop offset="1" stop-color="#1a2d5a"/></linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6ff"/><stop offset="1" stop-color="#5b8cd8"/></linearGradient>
+  </defs>
+  <clipPath id="r"><rect width="512" height="512" rx="112"/></clipPath><g clip-path="url(#r)"><rect width="512" height="512" fill="url(#sky)"/>
+  <!-- waves, like the hero edge -->
+  <path d="M0 400 C80 370 150 425 256 398 C362 371 430 425 512 398 L512 512 L0 512Z" fill="#86b2f3" opacity=".8"/>
+  <path d="M0 438 C90 414 170 458 270 436 C370 414 440 454 512 438 L512 512 L0 512Z" fill="#5b8cd8"/>
+  <!-- sprout -->
+  <path d="M256 128 C256 104 258 86 262 70" stroke="#3f9a77" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M262 74 C290 40 338 40 356 56 C336 86 296 96 262 78Z" fill="#52ae8c"/>
+  <path d="M258 84 C232 54 192 54 176 68 C192 94 228 102 258 88Z" fill="#6fc7a3"/>
+  <!-- raindrop with a face -->
+  <path d="M256 110 C256 110 128 248 128 326 A128 128 0 0 0 384 326 C384 248 256 110 256 110Z" fill="url(#drop)" stroke="#ffffff" stroke-width="10"/>
+  <ellipse cx="200" cy="262" rx="18" ry="30" fill="#fff" opacity=".55" transform="rotate(25 200 262)"/>
+  <circle cx="214" cy="330" r="15" fill="#1a2d5a"/>
+  <circle cx="298" cy="330" r="15" fill="#1a2d5a"/>
+  <circle cx="219" cy="325" r="5" fill="#fff"/>
+  <circle cx="303" cy="325" r="5" fill="#fff"/>
+  <ellipse cx="184" cy="362" rx="20" ry="12" fill="#f59ab5" opacity=".85"/>
+  <ellipse cx="328" cy="362" rx="20" ry="12" fill="#f59ab5" opacity=".85"/>
+  <path d="M232 362 Q256 386 280 362" stroke="#1a2d5a" stroke-width="10" stroke-linecap="round" fill="none"/>
+</g></svg>

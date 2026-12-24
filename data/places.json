@@ -1,0 +1,24 @@
+{
+ "_readme": "Places on the map. charging / shelter / sandbags mark which layers a place shows on. lat and lng come from the US Census geocoder; leave them out and the place is listed with a 'Find in maps' link instead of a pin. source is the official page for a sandbag site (charging centers and shelters link to HARD's official lists automatically). Spanish: name_es and note_es are optional; without them the English shows.",
+ "places": [
+  {"name":"Ashland Community Center","address":"1530 167th Ave, San Leandro, CA 94578","charging":true,"shelter":true,"lat":37.69382,"lng":-122.10728},
+  {"name":"Ashland Roots Center","address":"16100 E 14th St, San Leandro, CA 94578","shelter":true,"lat":37.69796,"lng":-122.11794},
+  {"name":"Castro Valley Community Center","address":"18988 Lake Chabot Rd, Castro Valley, CA 94546","charging":true,"shelter":true,"lat":37.70801,"lng":-122.09036},
+  {"name":"Kenneth Aitken Community Center","address":"17800 Redwood Rd, Castro Valley, CA 94546","charging":true,"shelter":true,"lat":37.71508,"lng":-122.07372},
+  {"name":"Cherryland Community Center","address":"278 Hampton Rd, Hayward, CA 94541","charging":true,"shelter":true,"lat":37.68394,"lng":-122.11199},
+  {"name":"Hayward Area Senior and Community Center","address":"22325 N 3rd St, Hayward, CA 94541","charging":true,"shelter":true,"lat":37.68166,"lng":-122.08013},
+  {"name":"Douglas Morrison Theater","address":"22311 N 3rd St, Hayward, CA 94541","shelter":true,"lat":37.682,"lng":-122.07985},
+  {"name":"San Felipe Community Center","address":"2058 D St, Hayward, CA 94541","charging":true,"shelter":true,"lat":37.67897,"lng":-122.06144},
+  {"name":"Sorensdale Recreation Center","address":"275 Goodwin St, Hayward, CA 94544","charging":true,"shelter":true,"lat":37.64459,"lng":-122.07178},
+  {"name":"Southgate Community Center","address":"26780 Chiplay Ave, Hayward, CA 94545","charging":true,"shelter":true,"lat":37.63682,"lng":-122.09554},
+  {"name":"Weekes Park Community Center","address":"27182 Patrick Ave, Hayward, CA 94544","charging":true,"shelter":true,"lat":37.63628,"lng":-122.07942},
+  {"name":"Matt Jimenez Gym","address":"28200 Ruus Rd, Hayward, CA 94544","shelter":true,"lat":37.63008,"lng":-122.068},
+  {"name":"San Lorenzo Community Center","address":"1970 Via Buena Vista, San Lorenzo, CA 94580","shelter":true,"lat":37.66476,"lng":-122.14128},
+  {"name":"Fire Station 25 sandbags","name_es":"Sacos de arena, Estación de bomberos 25","address":"20336 San Miguel Ave, Castro Valley, CA 94546","sandbags":true,"source":"https://www.acpwa.org/prepare-for-winter-storms","note":"Unincorporated residents. Bring a shovel.","note_es":"Para residentes de áreas no incorporadas. Traiga una pala.","lat":37.69689,"lng":-122.08085},
+  {"name":"Fire Station 6 sandbags","name_es":"Sacos de arena, Estación de bomberos 6","address":"19780 Cull Canyon Rd, Castro Valley, CA 94546","sandbags":true,"source":"https://www.acpwa.org/prepare-for-winter-storms","note":"Unincorporated residents. Bring a shovel.","note_es":"Para residentes de áreas no incorporadas. Traiga una pala.","lat":37.70279,"lng":-122.05405},
+  {"name":"Fire Station 12 sandbags","name_es":"Sacos de arena, Estación de bomberos 12","address":"1065 143rd Ave, San Leandro, CA 94578","sandbags":true,"source":"https://www.acpwa.org/prepare-for-winter-storms","note":"Unincorporated residents. Bring a shovel.","note_es":"Para residentes de áreas no incorporadas. Traiga una pala.","lat":37.70932,"lng":-122.14056},
+  {"name":"County Public Works yard sandbags","name_es":"Sacos de arena, patio de Obras Públicas del condado","address":"951 Turner Ct, Hayward, CA 94545","sandbags":true,"source":"https://www.acpwa.org/prepare-for-winter-storms","note":"Unincorporated residents. Bring a shovel.","note_es":"Para residentes de áreas no incorporadas. Traiga una pala."},
+  {"name":"Hayward Animal Shelter sandbags","name_es":"Sacos de arena, Refugio de animales de Hayward","address":"16 Barnes Ct, Hayward, CA 94544","sandbags":true,"source":"https://hayward-ca.gov/services/city-services/free-sand-bags-inclement-weather","note":"Hayward households, up to 6.","note_es":"Hogares de Hayward, hasta 6.","lat":37.65696,"lng":-122.08786},
+  {"name":"Hayward corporation yard sandbags","name_es":"Sacos de arena, patio municipal de Hayward","address":"24505 Soto Rd, Hayward, CA 94544","sandbags":true,"source":"https://hayward-ca.gov/services/city-services/free-sand-bags-inclement-weather","note":"Hayward and Fairview residents with ID.","note_es":"Residentes de Hayward y Fairview con identificación.","lat":37.6588,"lng":-122.08761}
+ ]
+}

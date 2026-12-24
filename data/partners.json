@@ -1,0 +1,16 @@
+{
+ "_readme": "Partner logos shown near the bottom of the page, in this order. Put logo files in assets/. Set \"dark\": true for a white logo that needs a dark tile behind it.",
+ "partners": [
+  {"name": "San Francisco Estuary Partnership", "url": "https://www.sfestuary.org/hayward-eden-area-resilience-collaborative/", "logo": "assets/sfep_orig.png"},
+  {"name": "CORE (Community Organized Relief Effort)", "url": "https://www.coreresponse.org/", "logo": "assets/Logo-Core-Horizontal-White.svg", "dark": true},
+  {"name": "Regional Government Services", "url": "https://rgsjpa.org/", "logo": "assets/rgs-logo-b-600-1.webp"},
+  {"name": "East Bay Dischargers Authority", "url": "https://ebda.org/projects/first-mile-horizontal-levee/", "logo": "assets/ebda-oval-crop.png"},
+  {"name": "Hayward Area Shoreline Planning Agency (HASPA)", "url": "https://www.ebparks.org/hayward-area-shoreline-planning-agency-haspa", "logo": "assets/HASPA.png"},
+  {"name": "East Bay Regional Park District", "url": "https://www.ebparks.org/hayward-area-shoreline-planning-agency-haspa", "logo": "assets/ebrpd-logo_orig.png"},
+  {"name": "Hayward Area Recreation and Park District", "url": "https://www.haywardrec.org/", "logo": "assets/hard-logo_orig.png"},
+  {"name": "City of Hayward", "url": "https://www.hayward-ca.gov/your-government/appointed-bodies/HASPA", "logo": "assets/hayward-logo.jpeg"},
+  {"name": "Greenbelt Alliance", "url": "https://www.greenbelt.org/", "logo": "assets/greenbelt-logo-crop.png"},
+  {"name": "Teach Earth Action", "url": "https://www.teachearthaction.org/", "logo": "assets/tealogo1.png"},
+  {"name": "Alameda County Mosquito Abatement District", "url": "https://www.mosquitoes.org/", "logo": "assets/acmad-logo_orig.png"}
+ ]
+}

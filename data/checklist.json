@@ -1,0 +1,17 @@
+{
+ "_readme": "Prep checklist items, in order. Each item has an id (short, no spaces) and text. People's ticks are saved by id, so you can add, remove or reorder items freely; just give every new item its own new id, and keep an item's id if you only reword it. Spanish goes in text_es.",
+ "items": [
+  {"id":"ac-alert","text":"Sign up for AC Alert with every address you care about","text_es":"Inscríbase en AC Alert con todas las direcciones que le importan"},
+  {"id":"radio","text":"Keep a battery or hand-crank radio, and know your emergency radio station (it's in \"Find help near you\")","text_es":"Tenga un radio de pilas o de manivela y sepa cuál es su estación de radio de emergencia (está en \"Busque ayuda cerca de usted\")"},
+  {"id":"sandbags","text":"Pick up sandbags before the storm, not during","text_es":"Recoja sacos de arena antes de la tormenta, no durante"},
+  {"id":"gutters","text":"Clear gutters, downspouts and the storm drain nearest you","text_es":"Limpie las canaletas, los bajantes y el desagüe pluvial más cercano"},
+  {"id":"trees","text":"Trim dead or overhanging branches and clear yard debris that could blow around or block drains (stay well away from power lines)","text_es":"Pode las ramas secas o colgantes y quite de su patio lo que el viento pueda volar o que pueda tapar los desagües (manténgase lejos de los cables eléctricos)"},
+  {"id":"charge","text":"Charge phones and power banks; find the flashlights","text_es":"Cargue los celulares y las baterías portátiles; tenga a mano las linternas"},
+  {"id":"go-bag","text":"Pack a go-bag: water, meds, documents, warm layers","text_es":"Prepare una mochila de emergencia: agua, medicinas, documentos, ropa abrigadora"},
+  {"id":"contacts","text":"Keep a paper list of emergency contacts","text_es":"Tenga en papel una lista de contactos de emergencia"},
+  {"id":"neighbor-swap","text":"Trade numbers with a neighbor who can check on your home while you're away, and do the same for them","text_es":"Intercambie números con un vecino que pueda revisar su casa si usted no está, y haga lo mismo por él"},
+  {"id":"neighbor-help","text":"Check on neighbors who may need extra help: older adults, people with disabilities, families with babies","text_es":"Pregunte por los vecinos que puedan necesitar más ayuda: personas mayores, personas con discapacidades, familias con bebés"},
+  {"id":"photos","text":"Photograph your home and belongings for insurance","text_es":"Tome fotos de su casa y sus pertenencias para el seguro"},
+  {"id":"flood-risk","text":"Check your flood risk on MyHazards or the FEMA map","text_es":"Revise su riesgo de inundación en MyHazards o en el mapa de FEMA"}
+ ]
+}

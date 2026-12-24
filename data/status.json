@@ -1,0 +1,35 @@
+{
+ "_readme": "Dated content. Each status box shows from its \"from\" date (optional) through its \"until\" date, then hides itself. When no boxes are left, the whole status strip hides. \"season\" sets the El Niño wording in the hero until its \"until\" date, then the \"after\" wording takes over. The Nov 14 workshop recap stays on for good (Plantify's choice, Dec 2026); to remove it after a date someday, add \"workshop_until\": \"YYYY-MM-DD\". Dates are YYYY-MM-DD and include that whole day. To preview another date, add ?today=2027-06-01 to the page address. Spanish goes in the matching _es fields (title_es, text_es, big_es...); without one, the English shows.",
+
+ "season": {
+  "until": "2027-05-31",
+  "during": {
+   "pageTitle": "Ready for El Niño: San Leandro–Hayward–Eden Area",
+   "pageTitle_es": "Listos para El Niño: área de San Leandro–Hayward–Eden",
+   "title": "Ready for El Niño",
+   "title_es": "Listos para El Niño",
+   "lede": "For Hayward, San Leandro, San Lorenzo, Castro Valley and up Crow Canyon. Stay safe this winter, get prepared, and see how native plants and living shorelines protect us for the long run.",
+   "lede_es": "Para Hayward, San Leandro, San Lorenzo, Castro Valley y Crow Canyon. Manténgase a salvo este invierno, prepárese y descubra cómo las plantas nativas y las costas vivas nos protegen a largo plazo."
+  },
+  "after": {
+   "pageTitle": "Ready for Storms: San Leandro–Hayward–Eden Area",
+   "pageTitle_es": "Listos para las tormentas: área de San Leandro–Hayward–Eden",
+   "title": "Ready for storms",
+   "title_es": "Listos para las tormentas",
+   "lede": "For Hayward, San Leandro, San Lorenzo, Castro Valley and up Crow Canyon. Stay safe in storms, floods and power outages, get prepared, and see how native plants and living shorelines protect us for the long run.",
+   "lede_es": "Para Hayward, San Leandro, San Lorenzo, Castro Valley y Crow Canyon. Manténgase a salvo en tormentas, inundaciones y cortes de luz, prepárese y descubra cómo las plantas nativas y las costas vivas nos protegen a largo plazo."
+  }
+ },
+
+ "status": {
+  "asof": "Status as of December 20, 2026. Sources linked under \"The science.\"",
+  "asof_es": "Datos al 20 de diciembre de 2026. Fuentes en la sección \"La ciencia\".",
+  "items": [
+   {"big": "96%", "text": "NOAA odds of a very strong El Niño through January (Dec 10 update)", "text_es": "Probabilidad según NOAA de un El Niño muy fuerte hasta enero (actualización del 10 de dic.)", "until": "2027-01-14"},
+   {"big": "Near peak", "big_es": "Cerca del pico", "text": "Expected to peak within a month or two, then weaken in spring", "text_es": "Se espera que llegue a su pico en uno o dos meses y que se debilite en la primavera", "until": "2027-02-28"},
+   {"big": "Jan–Feb", "big_es": "Ene–feb", "text": "When Bay Area storm impacts are most likely to spike", "text_es": "Cuando es más probable que aumenten los efectos de las tormentas en el Área de la Bahía", "until": "2027-02-28"},
+   {"big": "Dec 22–25", "big_es": "22–25 dic", "text": "King tides on the Bay shoreline, then again Jan 20–23. Next NOAA update Jan 14.", "text_es": "Mareas reales en la costa de la bahía, y de nuevo del 20 al 23 de enero. Próxima actualización de NOAA: 14 de enero.", "until": "2026-12-25"},
+   {"big": "Jan 20–23", "big_es": "20–23 ene", "text": "Next king tides on the Bay shoreline.", "text_es": "Próximas mareas reales en la costa de la bahía.", "from": "2026-12-26", "until": "2027-01-23"}
+  ]
+ }
+}

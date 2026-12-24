@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ready for El Niño: San Leandro–Hayward–Eden Area</title>
+<meta name="description" content="A Plantify community guide for the 2026–27 El Niño winter in Hayward, San Leandro, San Lorenzo, Castro Valley and up Crow Canyon: alerts, shelters, sandbags, prep and the living shoreline.">
+<!-- Icons: the smiling raindrop with a sprout (browser tab, phone home screen) -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Storm Ready">
+<meta name="theme-color" content="#1a2d5a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Playfair+Display:ital,wght@0,700;1,600&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Compact view for the Weebly embed (?view=compact): only the header, "Live now" and a few buttons show
+   until someone taps to see the full guide. The map and video wait until then. */
+(function () {
+  if (!/[?&]view=compact\b/.test(location.search)) return;
+  document.documentElement.classList.add("compact");
+  window.ElNinoOpen = new Promise(function (r) { window.ElNinoOpened = r; });
+})();
+</script>
+<link rel="stylesheet" href="css/site.css?v=20261223a">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ico-rain" viewBox="0 0 48 48"><path d="M14 30a9 9 0 0 1 1.2-17.9A12 12 0 0 1 38 16a7 7 0 0 1-1 14Z" fill="currentColor"/><path d="M16 35l-2 6M24 35l-2 6M32 35l-2 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol></svg>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+ <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-hidden="true">
+  <source src="assets/SanLeandroBG-sm.mp4" type="video/mp4" media="(max-width: 700px)">
+  <source src="assets/SanLeandroBG.mp4" type="video/mp4">
+  <source src="assets/SanLeandroBG-sm.mp4" type="video/mp4">
+ </video>
+ <div class="hero-shade" aria-hidden="true"></div>
+ <div class="hero-rain" aria-hidden="true"></div>
+ <div class="hero-wx" id="heroWx" aria-hidden="true"></div><!-- live weather effect, js/weather.js -->
+ <div class="hero-text wrap">
+  <a class="hero-logo" href="https://www.plantify.org/" target="_top" aria-label="Back to plantify.org"><img src="https://www.plantify.org/uploads/5/0/0/3/50032585/published/plantifylogo-white.png" alt="Plantify" width="150" height="45"><span class="hero-back">← plantify.org</span></a>
+  <p class="kicker">A Plantify community guide</p>
+  <h1 id="heroTitle"><span class="ht-main">Ready for El&nbsp;Niño</span> <span>in the San Leandro–Hayward–Eden Area</span></h1>
+  <p class="lede" id="heroLede">For Hayward, San Leandro, San Lorenzo, Castro Valley and up Crow Canyon. Stay safe this winter, get prepared, and see how native plants and living shorelines protect us for the long run.</p>
+  <div class="cta"><a href="#emergency" class="btn sun">Emergency safety</a><a href="#workshop" class="btn ghost" id="heroCta2">Missed the workshop?</a></div>
+  <a class="wx-now" id="wxNow" target="_blank" rel="noopener" hidden></a>
+ </div>
+ <a class="lang-toggle" id="langToggle" href="?lang=es" lang="es" aria-label="Ver en español">Español</a>
+ <svg class="hero-waves" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+  <path class="w1" d="M0 60 C150 10 300 100 480 55 C660 10 820 90 1000 50 C1090 30 1150 40 1200 45 L1200 120 L0 120Z"/>
+  <path class="w2" d="M0 85 C180 50 320 115 520 80 C720 45 880 110 1060 78 C1120 68 1170 70 1200 74 L1200 120 L0 120Z"/>
+  <path class="w3" d="M0 104 C200 86 380 118 600 100 C820 82 1000 116 1200 98 L1200 120 L0 120Z"/>
+ </svg>
+</header>
+
+<!-- ============ LIVE NOW (filled by js/live.js) ============ -->
+<section class="live" id="live" aria-labelledby="live-h">
+<div class="wrap">
+ <div class="live-head"><h2 id="live-h"><span class="pulse" aria-hidden="true"></span>Live now</h2><span id="liveTime" class="live-time">Checking…</span></div>
+ <div class="live-grid" aria-live="polite">
+  <a class="lv is-loading" data-live="alerts" href="#charging"><span class="lv-k">Weather alerts</span><span class="lv-body"><b class="lv-big">…</b></span></a>
+  <a class="lv is-loading" data-live="closures" href="https://gap.acgov.org/oes_road_closures_conditions/" target="_blank" rel="noopener"><span class="lv-k">County road closures</span><span class="lv-body"><b class="lv-big">…</b></span></a>
+  <a class="lv is-loading" data-live="creek" href="https://waterdata.usgs.gov/monitoring-location/11181040/" target="_blank" rel="noopener"><span class="lv-k">San Lorenzo Creek</span><span class="lv-body"><b class="lv-big">…</b></span></a>
+  <a class="lv is-loading" data-live="tide" href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9414750" target="_blank" rel="noopener"><span class="lv-k">Bay tide (Alameda)</span><span class="lv-body"><b class="lv-big">…</b></span></a>
+  <a class="lv is-loading" data-live="outages" href="https://pgealerts.alerts.pge.com/outage-tools/outage-map/" target="_blank" rel="noopener"><span class="lv-k">PG&amp;E power outages</span><span class="lv-body"><b class="lv-big">…</b></span></a>
+  <a class="lv is-loading" data-live="county" href="https://oes.alamedacountyca.gov/emergency/" target="_blank" rel="noopener"><span class="lv-k">County emergency status</span><span class="lv-body"><b class="lv-big">…</b></span></a>
+ </div>
+ <p class="live-src" role="note"><strong>In an emergency, follow official alerts and call 911.</strong> <span>We gather this live information to help you stay informed, but it isn't a replacement for official alerts or emergency services. Always confirm with the original source before acting on it. It comes from the <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">National Weather Service</a>, <a href="https://gap.acgov.org/oes_road_closures_conditions/" target="_blank" rel="noopener">Alameda County Public Works</a>, <a href="https://waterdata.usgs.gov/monitoring-location/11181040/" target="_blank" rel="noopener">USGS</a>, <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9414750" target="_blank" rel="noopener">NOAA</a>, <a href="https://pgealerts.alerts.pge.com/outage-tools/outage-map/" target="_blank" rel="noopener">PG&amp;E</a> and the <a href="https://oes.alamedacountyca.gov/emergency/" target="_blank" rel="noopener">Alameda County Office of Emergency Services</a>, and can run 10 to 60 minutes or more behind.</span></p>
+</div>
+</section>
+
+<!-- ============ COMPACT VIEW BUTTONS (only with ?view=compact; see js/app.js) ============
+     "See the full guide" and "Emergency safety" open the full page in a new tab; "Find help near you" shows the map section here. -->
+<section class="compact-bar" id="compactBar" aria-label="Open the guide">
+<div class="wrap">
+ <a class="btn sun cb-full" href="./" target="_blank" rel="noopener" data-full="">See the full guide <span aria-hidden="true">↗</span></a>
+ <button type="button" class="btn ghost" id="cbMap" aria-expanded="false" aria-controls="charging">Find help near you</button>
+ <a class="btn ghost" href="./#emergency" target="_blank" rel="noopener" data-full="#emergency">Emergency safety <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+
+<!-- ============ STATUS (filled from data/status.json; boxes hide after their end dates) ============ -->
+<section class="status" id="status" aria-label="Current El Niño status" hidden>
+<div class="wrap" id="statusGrid"></div>
+</section>
+
+<!-- ============ WORKSHOP RECAP ============ -->
+<section class="ws calm" id="workshop">
+<details class="wrap ws-box" id="wsBox">
+ <summary>
+  <span class="ws-date" aria-hidden="true"><b>Nov</b>14</span>
+  <span class="ws-sum"><span class="kicker">Native Plant Ecosystem Shoreline Walk &amp; Workshop</span><h2>Missed the November 14 workshop?</h2><span class="ws-open">See what we covered</span></span>
+  <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ </summary>
+<div class="ws-in">
+ <div class="ws-head">
+  <p>About 40 neighbors joined Plantify at Oro Loma Marsh for a native plant ecosystem and shoreline walk and a Super El Niño storm-prep workshop. Here's what we covered, and where to pick it up on this page.</p>
+  <div class="date-badge"><b>Sat, Nov 14</b><span>Oro Loma Sanitary District, San Lorenzo</span></div>
+ </div>
+ <!-- Workshop topics: the first card opens the field guide and the third opens the Disaster Ready Guide; the others jump to the matching section of this page. To make one a plain card again, change its <a class="step" href="..."> to <div class="step"> and its </a> to </div>. -->
+ <ol class="steps">
+  <li><button type="button" class="step" data-lightbox="fieldGuide" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#ico-rain"/></svg><span><b>Native plants and shoreline ecology</b>How marsh and native plants buffer storms and tides.<em class="step-cta">See Plantify's shoreline field guide</em></span></button></li>
+  <li><a class="step" href="#prep"><svg class="ico" aria-hidden="true"><use href="#ico-rain"/></svg><span><b>Climate science and the Super El Niño</b>What's happening in the Pacific and what it means here.</span></a></li>
+  <li><button type="button" class="step" data-lightbox="readyGuide" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#ico-rain"/></svg><span><b>Disaster preparedness tools</b>Alerts, shelters, sandbags, kits and plans.<em class="step-cta">See the Disaster Ready Guide CORE shared</em></span></button></li>
+  <li><a class="step" href="#nature"><svg class="ico" aria-hidden="true"><use href="#ico-rain"/></svg><span><b>Long-term solutions and the First Mile Levee</b>Living levees and the Hayward–Eden shoreline plans.</span></a></li>
+ </ol>
+ <p class="partners">In collaboration with the San Francisco Estuary Partnership, CORE (Community Organized Relief Effort), Regional Government Services, the East Bay Dischargers Authority and the Hayward Area Shoreline Planning Agency. <a href="#partners">See all our partners</a>.</p>
+</div>
+</details>
+</section>
+
+<!-- ============ FIELD GUIDE LIGHTBOX (opened by the first workshop card) ============ -->
+<dialog class="lightbox" id="fieldGuide" aria-labelledby="fgTitle">
+ <div class="lb-head">
+  <h2 id="fgTitle">Take a Walk along the Shoreline <span>Plantify's Hayward &amp; Eden Area field guide</span></h2>
+  <button type="button" class="lb-close" data-close aria-label="Close">×</button>
+ </div>
+ <div class="lb-tabs" role="tablist" aria-label="Guide side">
+  <button type="button" role="tab" aria-selected="true" data-page="0">Outside: plants &amp; map</button>
+  <button type="button" role="tab" aria-selected="false" data-page="1">Inside: shorebirds</button>
+ </div>
+ <div class="lb-view" tabindex="0">
+  <img src="assets/field-guide-outside.jpg" data-src="assets/field-guide-outside.jpg" width="2400" height="1855" loading="lazy" alt="Outside of the trifold: photos of twelve native marsh plants, including alkali heath, marsh baccharis, pickleweed and coyote brush, beside a trail map of the Hayward Regional Shoreline from San Lorenzo to the Hayward Shoreline Interpretive Center.">
+  <img src="assets/field-guide-inside.jpg" data-src="assets/field-guide-inside.jpg" width="2400" height="1855" loading="lazy" alt="Inside of the trifold: shorebird identification guide for the American avocet, black-necked stilt, snowy egret, western sandpiper, long-billed dowitcher, marbled godwit and western willet, plus rare species: Ridgway's rail, snowy plover and California least tern." hidden>
+ </div>
+ <div class="lb-foot">
+  <button type="button" class="lb-zoom" aria-pressed="false">Zoom in</button>
+  <a class="lb-dl" href="https://www.plantify.org/uploads/5/0/0/3/50032585/hayward___eden_area_shoreline_field_guide__adjusted_border_.pdf" target="_blank" rel="noopener">Download the PDF (46 MB, for printing)</a>
+ </div>
+</dialog>
+
+<!-- ============ DISASTER READY GUIDE LIGHTBOX (opened by the third workshop card) ============
+     Listos California's Disaster Ready Guide (Cal OES, Ver. 4, Sept 2024), which CORE shared at the workshop.
+     Pages are images in assets/disaster-guide/en and /es (p1.jpg ... p20.jpg); the Spanish page shows the Spanish edition.
+     To use a newer edition, replace the images and update data-pages and the PDF links. -->
+<dialog class="lightbox lb-paged" id="readyGuide" aria-labelledby="rgTitle" data-pages="20" data-dir="assets/disaster-guide/en/" data-dir-es="assets/disaster-guide/es/">
+ <div class="lb-head">
+  <h2 id="rgTitle">Disaster Ready Guide <span>Five safety steps for any disaster, from Listos California, shared by CORE at the workshop</span></h2>
+  <button type="button" class="lb-close" data-close aria-label="Close">×</button>
+ </div>
+ <div class="lb-pager">
+  <button type="button" class="lb-prev" aria-label="Previous page">‹</button>
+  <span class="lb-count" aria-live="polite"></span>
+  <button type="button" class="lb-next" aria-label="Next page">›</button>
+ </div>
+ <div class="lb-view" tabindex="0">
+  <img width="1500" height="1941" alt="">
+ </div>
+ <div class="lb-foot">
+  <button type="button" class="lb-zoom" aria-pressed="false">Zoom in</button>
+  <a class="lb-dl" href="https://www.listoscalifornia.org/wp-content/uploads/2026/03/DisasterReadyGuide_EN.pdf" data-href-es="https://www.listoscalifornia.org/wp-content/uploads/2026/03/DisasterReadyGuide_ES.pdf" target="_blank" rel="noopener">Download the PDF (1 MB, accessible, with fill-in pages)</a>
+  <a class="lb-dl" href="https://www.listoscalifornia.org/resources/?_search=disaster%20ready%20guide" target="_blank" rel="noopener">More languages</a>
+  <a class="lb-dl" href="#emergency" data-close>Go to Emergency Safety on this page</a>
+ </div>
+</dialog>
+
+<!-- ============ SECTION BAR (Storm mode + jump links) ============ -->
+<nav class="bar" aria-label="Jump to a section">
+<div class="wrap">
+ <button id="storm" aria-pressed="false">Storm mode</button>
+<button type="button" class="jump-toggle" id="jumpToggle" aria-expanded="false" aria-controls="chips"><span class="jt-k">Jump to</span> <span id="jumpCur">a section</span><span class="jt-chev" aria-hidden="true"></span></button>
+<div class="chips jump" id="chips">
+ <a class="chip" href="#charging">Map</a>
+ <a class="chip" href="#emergency">Emergency safety</a>
+ <a class="chip" href="#prep">Preparedness &amp; education</a>
+ <a class="chip" href="#checklist">Prep checklist</a>
+ <a class="chip" href="#nature">Nature &amp; long-term resilience</a>
+ <a class="chip" href="#partners">Partners</a>
+</div>
+</div>
+</nav>
+
+<!-- ============ STORM MODE (urgent only) ============ -->
+<section class="sos" aria-live="polite">
+<div class="wrap">
+ <h2>Storm mode: urgent only</h2>
+ <div><strong>911</strong>Life-threatening emergency, rising water around you</div>
+ <div><strong>510-670-5500</strong>Report flooding or blocked drains in unincorporated areas (Alameda County Public Works)</div>
+ <div><strong>211</strong>Shelters, food and help finding services in Alameda County</div>
+ <div><strong>Never drive into water</strong>Turn around. A foot of moving water can float a car.</div>
+</div>
+</section>
+
+<!-- ============ MAP + WHAT'S NEAR ME (js/map.js, js/near.js) ============ -->
+<section class="wrap sec mapsec" id="charging" aria-labelledby="map-h">
+ <div class="sec-head map-head"><span class="num" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 2.2 6 2v11.6l-6-2V6.2Z" fill="currentColor"/></svg></span><div><h2 id="map-h">Map: where to find help and what's happening</h2><p>Charging centers, shelters, sandbags and live conditions across the Eden Area.</p></div></div>
+ <div class="panel map-panel">
+  <form class="near-form near-compact" id="nearForm" role="search" aria-label="Find help near an address">
+   <label for="nearQ" class="near-label"><b>Find help near you</b><span>Closest charging, shelters, sandbags, alerts and flood risk</span></label>
+   <div class="near-row">
+    <input id="nearQ" type="text" inputmode="search" autocomplete="street-address" placeholder="Your address, e.g. 1530 167th Ave, San Leandro">
+    <button type="submit" class="near-go">Find</button>
+    <button type="button" class="near-me" id="nearMe" aria-label="Use my location"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Use my location</span></button>
+   </div>
+   <p class="near-status-line" id="nearStatus" aria-live="polite" hidden></p>
+   <p class="near-priv">Your address is only sent to an address lookup service (OpenStreetMap, or Esri if OpenStreetMap can't find the house number) to place it on the map. Nothing is saved.</p>
+  </form>
+  <div class="near" id="near" aria-live="polite" hidden></div>
+  <div class="mapgrid">
+   <div class="map-col">
+    <div class="layers" id="layers" role="group" aria-label="Map layers"></div>
+    <div class="mapbox" id="map"><p class="mapmsg" id="mapmsg">Loading map…</p></div>
+    <div class="alerts" id="alerts" aria-live="polite"></div>
+   </div>
+  </div>
+  <details class="plist-box" id="plistBox">
+   <summary><span>All charging centers, shelters and sandbag sites<small class="map-warn">These are possible sites, not a list of what's open right now. Always check the official list before you go.</small></span><em id="plistCount"></em></summary>
+   <div class="plist" id="plist" aria-label="Places on the map"></div>
+  </details>
+  <p class="map-official"><b>Official lists:</b> <a href="https://haywardrec.org/2109/EmergencyDisaster-Shelters" target="_blank" rel="noopener">Shelters (HARD)</a> · <a href="https://haywardrec.org/2068/Find-a-Charging-Center-During-Rolling-Bl" target="_blank" rel="noopener">Charging centers (HARD)</a> · <a href="https://www.acpwa.org/prepare-for-winter-storms" target="_blank" rel="noopener">Sandbags, unincorporated areas (County)</a> · <a href="https://hayward-ca.gov/services/city-services/free-sand-bags-inclement-weather" target="_blank" rel="noopener">Sandbags (City of Hayward)</a></p>
+  <p class="map-note">Hayward Area Recreation and Park District community centers open as charging centers (8:30 a.m. to 8 p.m. once the power has been out 24 hours, depending on the area affected) and as shelters in a major emergency. Watch AC Alert or call 510-881-6700 to see which are open. Turn on radar, weather alerts and flood zones to see what's happening now.</p>
+  <p class="src">Radar: NOAA National Weather Service, refreshed every 5 minutes; no color means no rain. Alerts: National Weather Service. Road closures and detours: Alameda County Public Works (county roads only; cities post their own). Power outages: PG&amp;E. Flood zones: FEMA National Flood Hazard Layer, shown when zoomed in to neighborhood level. Address search: OpenStreetMap Nominatim and Esri World Geocoder. Basemap © OpenStreetMap contributors.</p>
+ </div>
+</section>
+
+<!-- ============ LINK SECTIONS (filled from data/links.json) ============ -->
+<main>
+ <div class="wrap" id="sections"><p class="loading" id="loading">Loading resources…</p></div>
+</main>
+
+<!-- ============ SANDBAGS + ROADS (moved after Emergency safety by js/app.js) ============ -->
+<section class="wrap sec" id="local" aria-label="Local details">
+<div class="two">
+ <div class="panel sun-top" id="sandbags">
+  <h2>Sandbags near you</h2>
+  <p>Bring your own shovel. Limits and stock change by storm, so check the linked pages before you go.</p>
+  <div class="row"><div><b>Fire Station 25</b><br><span>20336 San Miguel Ave, Castro Valley</span></div><em>Unincorporated</em></div>
+  <div class="row"><div><b>Fire Station 6</b><br><span>19780 Cull Canyon Rd, Castro Valley</span></div><em>Unincorporated</em></div>
+  <div class="row"><div><b>Fire Station 12</b><br><span>1065 143rd Ave, San Leandro area</span></div><em>Unincorporated</em></div>
+  <div class="row"><div><b>Public Works yard</b><br><span>951 Turner Ct, Hayward</span></div><em>Unincorporated</em></div>
+  <div class="row"><div><b>Hayward Animal Shelter</b><br><span>16 Barnes Ct, Hayward · up to 6 per household</span></div><em>Hayward</em></div>
+  <div class="row"><div><b>City of San Leandro</b><br><span>Call Public Works, 510-577-3440</span></div><em>San Leandro</em></div>
+ </div>
+ <div class="panel coral-top" id="roads">
+  <h2>Roads that close first</h2>
+  <p>These have shut for flooding, slides or washouts in past storms. Know a second way out before you need it.</p>
+  <div class="row"><div><b>Crow Canyon Rd</b><br><span>E Castro Valley Blvd to the county line; Norris Canyon too</span></div><em>Floods, slides</em></div>
+  <div class="row"><div><b>Redwood Rd</b><br><span>Castro Valley to Skyline</span></div><em>Washouts</em></div>
+  <div class="row"><div><b>Palomares Rd</b><br><span>Palo Verde Rd to Niles Canyon</span></div><em>Mudslides</em></div>
+  <div class="row"><div><b>Eden Canyon Rd</b><br><span>I-580 to the end</span></div><em>Flooding</em></div>
+  <div class="row"><div><b>Lake Chabot Rd</b><br><span>Fairmont Dr to Benedict Dr</span></div><em>Flooding</em></div>
+  <div class="row"><div><b>A Street</b><br><span>Along San Lorenzo Creek, Castro Valley</span></div><em>Creek erosion</em></div>
+ </div>
+</div>
+</section>
+
+<!-- ============ CHECKLIST (items from data/checklist.json) ============ -->
+<section class="wrap sec calm" id="checklist" aria-label="Prep checklist">
+<div class="panel check-panel">
+ <h2>Your prep checklist</h2>
+ <p>Ticks are saved in this browser only, so each person keeps their own list.</p>
+ <div class="prog"><i id="pbar"></i></div><p id="pcount" class="pcount"></p>
+ <div id="chks"></div>
+ <button class="reset" id="reset">Clear my ticks</button>
+</div>
+</section>
+
+<!-- ============ PARTNERS (logos from data/partners.json) ============ -->
+<section class="wrap sec calm partners-sec" id="partners" aria-labelledby="partners-h">
+ <p class="kicker">Working together on the Hayward–Eden shoreline</p>
+ <h2 id="partners-h">Our partners</h2>
+ <ul class="logos" id="logos"></ul>
+</section>
+
+<!-- ============ PLANTIFY BAND ============ -->
+<section class="pl calm sec" id="plantify">
+ <svg class="pl-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L0 30 C200 0 380 55 600 28 C820 0 1000 50 1200 22 L1200 60Z"/></svg>
+<div class="wrap">
+ <div><p class="kicker">Who made this</p><h2>Plantify connects people to nature</h2><p>We're a Hayward nonprofit at the meeting point of horticulture and ecology. Through community gardens, workshops and nature outings we help neighbors grow food, care for native plants and build a more resilient shoreline together.</p></div>
+ <ul>
+  <li><a href="https://www.plantify.org/connect.html"><b>Join the mailing list</b><span>Hear about the next walk, workshop or workday.</span></a></li>
+  <li><a href="https://www.plantify.org/stewards.html"><b>Become a Garden Steward</b><span>Learn hands-on at Paradise Community Garden, 20097 Mission Blvd, Hayward.</span></a></li>
+  <li><a href="https://www.plantify.org/what-we-do.html"><b>See what we do</b><span>Native plant gardens, healthy soil, horticulture therapy and more.</span></a></li>
+ </ul>
+</div>
+</section>
+
+<footer><div class="wrap">
+ <p>A Plantify community guide, companion to the November 14, 2026 Native Plant Ecosystem and Shoreline Walk and Workshop.</p>
+<p class="disclaimer">This is a free community guide from Plantify, a nonprofit, for general information only. It is not an emergency service and does not replace official alerts or instructions. <strong>In an emergency, call 911</strong>, and always follow directions from local officials. Information here may be incomplete or out of date: hours, locations and conditions change quickly, so check with the listed source before you go. Forecasts are probabilities, not guarantees. Live alerts, outages, road closures, tides, radar and flood maps come from public agencies and PG&amp;E, are shown as provided, and may be delayed, inaccurate or unavailable. Links to other organizations' sites are for convenience; Plantify does not control their content. Use this guide at your own risk; Plantify and its partners are not responsible for decisions made based on it.</p>
+<p>Privacy: addresses typed into "Find help near you" are sent only to an address lookup service (OpenStreetMap, or Esri's public geocoder when OpenStreetMap lacks the house number) to find them on the map, and nothing is saved. Checklist ticks stay in your own browser.</p>
+<p>Last reviewed December 21, 2026.</p>
+</div></footer>
+
+<script src="js/i18n.js?v=20261223a"></script>
+<script src="js/app.js?v=20261223a"></script>
+<script src="js/live.js?v=20261223a"></script>
+<script src="js/weather.js?v=20261223a"></script>
+<script src="js/map.js?v=20261223a"></script>
+<script src="js/near.js?v=20261223a"></script>
+</body>
+</html>
