@@ -589,7 +589,7 @@ html.compact .hero-waves{height:44px}
 @keyframes wxFall{to{transform:translate(-120px,var(--fall,760px)) rotate(12deg)}}
 /* clouds */
 .wx-cloud{left:0;aspect-ratio:420/220;background:center/100% 100% no-repeat;animation:wxDrift 100s linear infinite;will-change:transform}
-.wx-deck{width:120%;left:-10%;aspect-ratio:640/200;animation-name:wxDeck;opacity:.9}
+.wx-deck{width:120%;left:-10%;aspect-ratio:640/200;animation-name:wxDeck;opacity:.75}
 @keyframes wxDeck{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
 /* keep the hero text easy to read when a bright cloud drifts behind it */
 .hero:is(.sky-cloudy,.sky-partly,.sky-rain,.sky-light,.sky-drizzle,.sky-chance,.sky-heavy,.sky-storm) h1{text-shadow:0 3px 0 #1a2d5a88,0 0 18px #0d1838d9,0 0 4px #0d1838b3}

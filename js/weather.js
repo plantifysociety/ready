@@ -50,9 +50,9 @@ function drops(n, cls) {
    lit from above and shaded underneath. "puff" = a heaped cumulus cloud; "deck" = a wide grey layer
    for overcast and rainy skies. The tone (bright, grey, dark) follows the weather; nights are dimmer. */
 const TONES = {
-  bright: {hi: [250, 251, 253], lo: [150, 160, 178], a: .92},
-  grey:   {hi: [205, 212, 222], lo: [96, 106, 122], a: .9},
-  dark:   {hi: [132, 140, 156], lo: [36, 42, 56], a: .94}
+  bright: {hi: [252, 252, 254], lo: [176, 186, 202], a: .72},
+  grey:   {hi: [226, 231, 238], lo: [132, 142, 158], a: .62},
+  dark:   {hi: [168, 176, 190], lo: [70, 78, 94], a: .68}
 };
 const spriteCache = {};
 function cloudSprite(type, toneName, seed, night) {
