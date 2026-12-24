@@ -588,11 +588,13 @@ html.compact .hero-waves{height:44px}
 .hero.sky-heavy .wx-drop,.hero.sky-storm .wx-drop{height:60px;width:2px}
 @keyframes wxFall{to{transform:translate(-120px,var(--fall,760px)) rotate(12deg)}}
 /* clouds */
-.wx-cloud{aspect-ratio:3/1;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,#ffffff55 0%,#ffffff2a 40%,#fff0 70%);animation:wxDrift 100s linear infinite}
-.hero.sky-cloudy .wx-cloud{background:radial-gradient(ellipse at 50% 60%,#e8eef866 0%,#c9d4e633 45%,#fff0 70%)}
-.hero.sky-rain .wx-cloud,.hero.sky-light .wx-cloud,.hero.sky-drizzle .wx-cloud,.hero.sky-chance .wx-cloud{background:radial-gradient(ellipse at 50% 60%,#9fb0c866 0%,#7f90aa33 45%,#0000 70%)}
-.hero.sky-heavy .wx-cloud,.hero.sky-storm .wx-cloud{background:radial-gradient(ellipse at 50% 60%,#2b3550b3 0%,#2b355066 45%,#0000 70%)}
-@keyframes wxDrift{from{transform:translateX(-60%)}to{transform:translateX(160%)}}
+.wx-cloud{left:0;aspect-ratio:420/220;background:center/100% 100% no-repeat;animation:wxDrift 100s linear infinite;will-change:transform}
+.wx-deck{width:120%;left:-10%;aspect-ratio:640/200;animation-name:wxDeck;opacity:.9}
+@keyframes wxDeck{from{transform:translateX(-18%)}to{transform:translateX(18%)}}
+/* keep the hero text easy to read when a bright cloud drifts behind it */
+.hero:is(.sky-cloudy,.sky-partly,.sky-rain,.sky-light,.sky-drizzle,.sky-chance,.sky-heavy,.sky-storm) h1{text-shadow:0 3px 0 #1a2d5a88,0 0 18px #0d1838d9,0 0 4px #0d1838b3}
+.hero:is(.sky-cloudy,.sky-partly,.sky-rain,.sky-light,.sky-drizzle,.sky-chance,.sky-heavy,.sky-storm) :is(.kicker,.hero-lede,.lede){text-shadow:0 0 12px #0d1838f2,0 0 3px #0d1838cc}
+@keyframes wxDrift{from{transform:translateX(-105%)}to{transform:translateX(var(--end,300%))}}
 /* darker sky for rain and storms */
 .hero.sky-rain .hero-wx,.hero.sky-light .hero-wx,.hero.sky-drizzle .hero-wx{background:#1a2d5a33}
 .hero.sky-heavy .hero-wx,.hero.sky-storm .hero-wx{background:#0d183866}

@@ -46,9 +46,67 @@ function drops(n, cls) {
   for (let i = 0; i < n; i++) h += `<i class="${cls}" style="left:${rand(-5, 105).toFixed(1)}%;animation-delay:${rand(-2, 0).toFixed(2)}s;animation-duration:${rand(.55, .95).toFixed(2)}s;opacity:${rand(.35, .9).toFixed(2)}"></i>`;
   return h;
 }
-function clouds(n) {
+/* Clouds: soft, lumpy cloud pictures drawn once on a canvas from layered noise (no downloads),
+   lit from above and shaded underneath. "puff" = a heaped cumulus cloud; "deck" = a wide grey layer
+   for overcast and rainy skies. The tone (bright, grey, dark) follows the weather; nights are dimmer. */
+const TONES = {
+  bright: {hi: [250, 251, 253], lo: [150, 160, 178], a: .92},
+  grey:   {hi: [205, 212, 222], lo: [96, 106, 122], a: .9},
+  dark:   {hi: [132, 140, 156], lo: [36, 42, 56], a: .94}
+};
+const spriteCache = {};
+function cloudSprite(type, toneName, seed, night) {
+  const key = [type, toneName, seed, night].join();
+  if (spriteCache[key]) return spriteCache[key];
+  const W = type === "deck" ? 640 : 420, H = type === "deck" ? 200 : 220;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"), img = g.createImageData(W, H), px = img.data;
+  let r = seed * 7919 + 13; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  const G = 32, grid = new Float32Array(G * G); for (let i = 0; i < grid.length; i++) grid[i] = rnd();
+  const sm = v => v * v * (3 - 2 * v);
+  const vn = (x, y) => {   // smooth value noise that wraps every G cells
+    const xi = Math.floor(x), yi = Math.floor(y), fx = sm(x - xi), fy = sm(y - yi);
+    const a = (xi % G + G) % G, b = (yi % G + G) % G, a1 = (a + 1) % G, b1 = (b + 1) % G;
+    const top = grid[b * G + a] + (grid[b * G + a1] - grid[b * G + a]) * fx, bot = grid[b1 * G + a] + (grid[b1 * G + a1] - grid[b1 * G + a]) * fx;
+    return top + (bot - top) * fy;
+  };
+  const fbm = (x, y) => { let v = 0, amp = .5, fr = 1; for (let o = 0; o < 5; o++) { v += amp * vn(x * fr, y * fr); amp *= .5; fr *= 2.03; } return v; };
+  // the cloud's outline: a few round heaps (puff) or one long soft band (deck)
+  const heaps = [];
+  if (type === "puff") { const n = 4 + Math.floor(rnd() * 3); for (let i = 0; i < n; i++) { const cx = .22 + rnd() * .56; heaps.push([cx, .5 + rnd() * .12 - (.5 - Math.abs(cx - .5)) * .25, .13 + rnd() * .12]); } }
+  const t = TONES[toneName], dim = night ? .55 : 1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const nx = x / W, ny = y / H, n = fbm(nx * (type === "deck" ? 9 : 6) + seed, ny * 3 + seed * .7);
+    let shape;
+    if (type === "deck") shape = Math.min(1, Math.sin(Math.PI * nx) * 1.4) * Math.exp(-Math.pow((ny - .45) / .3, 2));
+    else {
+      shape = 0;
+      for (const [cx, cy, rr] of heaps) { const dx = (nx - cx) * (W / H), dy = ny - cy; shape = Math.max(shape, Math.exp(-(dx * dx + dy * dy) / (rr * rr * 2.2))); }
+      if (ny > .62) shape *= Math.max(0, 1 - (ny - .62) / .12);   // flatter base, like real cumulus
+    }
+    const dens = Math.max(0, Math.min(1, (shape * 1.15 + (n - .5) * 1.1 - .3) * 2.1));
+    if (!dens) continue;
+    // light from above: brighter at the top of the cloud and in thin wisps, shaded where it's thick and low
+    const lit = Math.max(0, Math.min(1, 1.05 - ny * .9 - dens * .25 + (n - .5) * .5));
+    const i = (y * W + x) * 4;
+    for (let k = 0; k < 3; k++) px[i + k] = (t.lo[k] + (t.hi[k] - t.lo[k]) * lit) * dim;
+    px[i + 3] = 255 * t.a * Math.pow(dens, 1.3);
+  }
+  g.putImageData(img, 0, 0);
+  return (spriteCache[key] = c.toDataURL("image/png"));
+}
+const TONE_FOR = {storm: "dark", heavy: "dark", rain: "grey", light: "grey", drizzle: "grey", chance: "grey", cloudy: "grey", partly: "bright"};
+function clouds(n, kind, decks = 0) {
+  const tone = TONE_FOR[kind] || "bright", night = lastWx ? lastWx.day === false : false;
   let h = "";
-  for (let i = 0; i < n; i++) { const d = rand(70, 130); h += `<i class="wx-cloud" style="top:${rand(-12, 30).toFixed(0)}%;left:${rand(-30, 90).toFixed(0)}%;width:${rand(45, 75).toFixed(0)}%;animation-duration:${d.toFixed(0)}s;animation-delay:${(-rand(0, d)).toFixed(0)}s"></i>`; }
+  for (let i = 0; i < decks; i++) {   // a slow grey layer across the top of the sky
+    const d = rand(160, 220);
+    h += `<i class="wx-cloud wx-deck" style="background-image:url(${cloudSprite("deck", tone, 1 + i, night)});top:${(-14 + i * 16).toFixed(0)}%;animation-duration:${d.toFixed(0)}s;animation-delay:${(-rand(0, d)).toFixed(0)}s"></i>`;
+  }
+  for (let i = 0; i < n; i++) {
+    const w = rand(26, 46) * (phone ? 1.7 : 1), d = 200 - w * (phone ? 1.4 : 2.4);   // bigger clouds look closer, so they drift a bit faster
+    h += `<i class="wx-cloud" style="--end:${(10000 / w + 5).toFixed(0)}%;background-image:url(${cloudSprite("puff", tone, 1 + i % 4, night)});top:${rand(-10, 32).toFixed(0)}%;width:${w.toFixed(0)}%;animation-duration:${d.toFixed(0)}s;animation-delay:${(-rand(0, d)).toFixed(0)}s"></i>`;
+  }
   return h;
 }
 function stars(n) {
@@ -58,15 +116,15 @@ function stars(n) {
 }
 const scale = n => Math.round(n * (phone ? .5 : 1));
 const LAYERS = {
-  storm:   () => clouds(6) + drops(scale(110), "wx-drop") + `<b class="wx-flash"></b>`,
-  heavy:   () => clouds(6) + drops(scale(100), "wx-drop"),
-  rain:    () => clouds(5) + drops(scale(60), "wx-drop"),
-  light:   () => clouds(4) + drops(scale(32), "wx-drop"),
-  drizzle: () => clouds(4) + drops(scale(26), "wx-drop wx-fine"),
-  chance:  () => clouds(4) + drops(scale(8), "wx-drop wx-fine"),
+  storm:   () => clouds(4, "storm", 2) + drops(scale(110), "wx-drop") + `<b class="wx-flash"></b>`,
+  heavy:   () => clouds(4, "heavy", 2) + drops(scale(100), "wx-drop"),
+  rain:    () => clouds(4, "rain", 1) + drops(scale(60), "wx-drop"),
+  light:   () => clouds(4, "light", 1) + drops(scale(32), "wx-drop"),
+  drizzle: () => clouds(4, "drizzle", 1) + drops(scale(26), "wx-drop wx-fine"),
+  chance:  () => clouds(4, "chance") + drops(scale(8), "wx-drop wx-fine"),
   fog:     () => `<b class="wx-fog"></b><b class="wx-fog wx-fog2"></b>`,
-  cloudy:  () => clouds(6),
-  partly:  () => `<b class="wx-sun"></b>` + clouds(3),
+  cloudy:  () => clouds(5, "cloudy", 1),
+  partly:  () => `<b class="wx-sun"></b>` + clouds(3, "partly"),
   sun:     () => `<b class="wx-sun"></b><b class="wx-sun wx-sun2"></b>`,
   night:   () => `<b class="wx-moon"></b>` + stars(scale(46))
 };

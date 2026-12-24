@@ -2,7 +2,7 @@
 
 A community guide from [Plantify](https://www.plantify.org/) for the 2026–27 El Niño winter in Hayward, San Leandro, San Lorenzo, Castro Valley and up Crow Canyon. It gathers emergency alerts, shelters and charging centers, sandbag sites, live conditions, prep tips and the nature-based work protecting our shoreline, all in one place.
 
-- **Live site:** https://plantifycv.github.io/ready/
+- **Live site:** https://plantifysociety.github.io/ready/
 - **On Plantify's website:** embedded on the [Hayward–Eden Shoreline page](https://www.plantify.org/hayward-eden-shoreline.html)
 
 This page explains how to update the site without being a programmer. Most changes only mean editing one small text file.
@@ -101,7 +101,7 @@ The same file also controls:
 - **`season`**: the hero headline and intro. Until `season.until` it says "Ready for El Niño"; after that it switches to the `after` wording ("Ready for storms"), so the site becomes an everyday emergency guide.
 - **`workshop_until`**: not set, so the "Missed the workshop?" recap stays on for good. If you ever want it to go away on a date, add `"workshop_until": "YYYY-MM-DD"`; after that day the recap is removed and the hero's second button becomes "Find help near you."
 
-**Preview a future date:** add `?today=2027-06-01` to the end of the page address (for example `https://plantifycv.github.io/ready/?today=2027-06-01`) to see exactly what the page will look like that day.
+**Preview a future date:** add `?today=2027-06-01` to the end of the page address (for example `https://plantifysociety.github.io/ready/?today=2027-06-01`) to see exactly what the page will look like that day.
 
 The "Live now" tide box already shows the highest tide in the next 30 days straight from NOAA, so king tides are covered every year without anyone typing dates.
 
@@ -111,7 +111,7 @@ The "Live now" tide box already shows the highest tide in the next 30 days strai
 
 The whole page has a Spanish version. Visitors switch with the **Español / English** button at the top. Phones set to Spanish open in Spanish automatically, and the page remembers each person's choice.
 
-- **Share a Spanish link:** add `?lang=es` to the address, for example `https://plantifycv.github.io/ready/?lang=es`. This is handy for flyers and QR codes. `?lang=en` forces English.
+- **Share a Spanish link:** add `?lang=es` to the address, for example `https://plantifysociety.github.io/ready/?lang=es`. This is handy for flyers and QR codes. `?lang=en` forces English.
 - **Data files:** Spanish sits right beside the English, in fields that end in `_es`. When you add a link, add `name_es` and `about_es` too, and `url_es` if the site has its own Spanish page:
 
   ```json
